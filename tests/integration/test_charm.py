@@ -31,7 +31,7 @@ logger = logging.getLogger(__name__)
 def test_deploy_dependencies(juju: jubilant.Juju) -> None:
     juju.deploy(
         CERTIFICATE_PROVIDER_APP,
-        channel="latest/stable",
+        channel="1/stable",
         trust=True,
     )
     juju.deploy(
