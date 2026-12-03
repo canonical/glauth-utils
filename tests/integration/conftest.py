@@ -2,6 +2,7 @@
 # See LICENSE file for licensing details.
 
 import functools
+import json
 import os
 import platform
 import re
@@ -218,7 +219,10 @@ def ldap_uri(ingress_url: Optional[str]) -> Optional[str]:
 def database_integration_data(juju: jubilant.Juju, app_integration_data: Callable) -> dict:
     database_integration_data = app_integration_data(GLAUTH_APP, "pg-database") or {}
     secret_uri = database_integration_data["secret-user"]
-    secret_content = juju.show_secret(secret_uri, reveal=True).content
+    # Workaround for jubilant._datetime_from_iso failing on Juju 4 nanosecond timestamps under Python 3.10
+    secret_data = json.loads(juju.cli("show-secret", secret_uri, "--reveal", "--format", "json"))
+    secret_id = jubilant.SecretURI(secret_uri).unique_identifier
+    secret_content = secret_data[secret_id]["content"]["Data"]
     return {**database_integration_data, **secret_content}
 
 

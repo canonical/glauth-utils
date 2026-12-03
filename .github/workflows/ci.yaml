@@ -28,3 +28,4 @@ jobs:
       node-size: xlarge
       tox-unit-test-targets: "build-prerequisites,unit"
       tox-integration-test-targets: "build-prerequisites,integration"
+      juju-channels: '["3.6/stable", "4.0/stable"]'
