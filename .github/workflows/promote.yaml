@@ -20,7 +20,7 @@ on:
 jobs:
   promote-charm:
       name: Promote charm
-      uses: canonical/identity-team/.github/workflows/charm-promotion.yaml@9fe7464fbcd4908f221d570f9bb40e97c76a1665 # v1.23.0
+      uses: canonical/identity-team/.github/workflows/charm-promotion.yaml@3bb917ddb9822cb50a4b51445881c347f9da9443 # v1.23.1
       with:
         origin-channel: ${{ github.event.inputs.origin-channel }}
         destination-channel: ${{ github.event.inputs.destination-channel }}
